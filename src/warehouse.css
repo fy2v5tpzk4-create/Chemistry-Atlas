@@ -1,0 +1,175 @@
+#chemical {
+  width: clamp(212px, 21vw, 296px);
+  gap: 8px;
+}
+.w-head,
+.w-tabs,
+.w-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.w-count {
+  border-radius: 12px;
+  padding: 2px 7px;
+  background: var(--mist);
+  color: #356964;
+  font-size: 11px;
+  font-weight: 650;
+}
+.w-open {
+  margin-left: auto;
+  color: #00665d;
+  background: #e8f6f0;
+  border-color: #d4ede3;
+  font-size: 13px;
+}
+.w-query {
+  width: 100%;
+}
+.w-controls select {
+  width: 0;
+  flex: 1;
+  font-size: 13px;
+  padding: 8px 4px;
+}
+.w-tabs {
+  padding: 3px;
+  background: #eef3f1;
+  border-radius: 10px;
+  gap: 0;
+}
+.w-tabs button {
+  background: transparent;
+  border: 0;
+  font-size: 12px;
+  padding: 7px 2px;
+  flex: 1;
+  color: #506564;
+}
+.w-tabs button[aria-pressed='true'] {
+  background: white;
+  color: var(--accent);
+  box-shadow: 0 1px 4px #0537321c;
+  border-radius: 7px;
+}
+.w-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.w-empty {
+  padding: 20px 6px;
+  text-align: center;
+}
+.w-stock.tile {
+  min-width: 0;
+  flex: none;
+}
+.w-stock.tile > button.w-bottle:first-child {
+  border-radius: 13px;
+  padding: 8px 9px 9px;
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  text-align: left;
+  touch-action: pan-y;
+  cursor: grab;
+  gap: 4px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.w-stock.tile > button.w-bottle:disabled {
+  cursor: default;
+  opacity: 0.72;
+  background: #f5f6f6;
+}
+.w-stock .w-illustration {
+  width: 100%;
+  background: radial-gradient(ellipse, #deeee9 0%, #f4f9f6 72%);
+  border-radius: 9px;
+  padding: 5px 0;
+  touch-action: none;
+}
+.w-stock.tile .w-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 94px;
+}
+.w-stock .w-copy {
+  min-width: 0;
+  padding-left: 3px;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 3px;
+}
+.w-stock .w-formula {
+  padding-right: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+}
+.w-stock sub {
+  line-height: 0;
+  font-size: 0.74em;
+}
+.w-stock .w-name {
+  font-size: 13px;
+  font-weight: 550;
+}
+.w-stock .w-alt,
+.w-stock .w-details,
+.w-stock .w-amount {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.w-stock .w-details,
+.w-stock .w-amount {
+  grid-column: 1/-1;
+}
+.w-stock .w-amount {
+  color: #007265;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.w-star {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  color: #758d89;
+}
+.w-star[aria-pressed='true'] {
+  color: #c77617;
+}
+.w-preview {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 84px;
+  z-index: 999;
+  filter: drop-shadow(0 5px 5px #00282236);
+}
+.w-popup.w-dragging {
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+@media (max-width: 760px) {
+  #chemical {
+    width: min(212px, 58vw);
+  }
+  .w-open {
+    padding: 8px 6px;
+  }
+}

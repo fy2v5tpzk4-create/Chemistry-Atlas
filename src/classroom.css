@@ -1,0 +1,250 @@
+#modal:has(.cw) {
+  width: min(870px, 97vw);
+  max-height: 94dvh;
+}
+.cw {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cw :is(.cw-actions, .cw-top, nav, .cw-pair, .cw-summary, .cw-past) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cw .cw-top,
+.cw .cw-actions,
+.cw nav,
+.cw .cw-summary {
+  flex-wrap: wrap;
+}
+.cw .cw-top select {
+  font-weight: 600;
+  max-width: 100%;
+}
+.cw small,
+.cw p,
+#cw-selection {
+  color: #496668;
+  font-size: 13px;
+}
+#cw-save {
+  margin-left: auto;
+}
+.cw nav {
+  border-bottom: 1px solid var(--line);
+  margin: 12px 0 16px;
+  gap: 3px;
+}
+.cw nav button {
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 14px;
+}
+.cw nav [aria-pressed='true'] {
+  background: #e3f3ee;
+  border-color: var(--accent);
+  color: #005952;
+}
+.cw nav button:last-child {
+  margin-left: auto;
+}
+.cw-brief {
+  background: #113f42;
+  color: #e7f7f2;
+  padding: 18px 22px;
+  border-radius: 13px;
+  display: grid;
+  gap: 6px;
+}
+.cw-brief strong {
+  font-size: 20px;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+.cw-brief div:last-child {
+  color: #aeead9;
+}
+.cw-route {
+  display: flex;
+  gap: 5px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.cw-route span {
+  flex: 1 0 auto;
+  background: #f3f6f5;
+  border-radius: 7px;
+  color: #50696a;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+.cw-route .ok {
+  background: #def3e8;
+  color: #14614d;
+}
+.cw-route .now {
+  background: #00776d;
+  color: white;
+}
+.cw-past {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+  font-size: 13px;
+}
+.cw-past b {
+  min-width: 16%;
+}
+.cw-past button {
+  margin-left: auto;
+}
+.cw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr));
+  gap: 14px;
+}
+.cw label {
+  display: grid;
+  gap: 5px;
+  font-weight: 550;
+  margin-bottom: 5px;
+}
+.cw-pair {
+  background: #f4f8f7;
+  border-radius: 10px;
+  padding: 6px;
+}
+.cw-pair input,
+.cw-pair select {
+  flex: 1;
+  width: 100%;
+  min-height: 40px;
+}
+.cw textarea {
+  resize: vertical;
+  font-weight: 400;
+}
+.cw .cw-actions {
+  margin: 16px 0 4px;
+}
+.cw .cw-actions small {
+  flex: 1 1 220px;
+}
+.cw h3 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+}
+#cw-hint:not(:empty) {
+  color: #9a391e;
+  background: #fff2e6;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.cw-ledger {
+  overflow-x: auto;
+}
+.cw-line {
+  display: grid;
+  grid-template-columns: 26px 1fr 1fr 62px 63px 42px 1.65fr 38px;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  min-width: 560px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cw-teaching .cw-line {
+  grid-template-columns: 24px 1fr 1fr 54px 58px 38px;
+  min-width: 405px;
+}
+.cw-line input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  justify-self: center;
+  accent-color: var(--accent);
+}
+.cw-line small {
+  grid-column: 2/-1;
+  text-align: left;
+}
+.cw-line small:empty {
+  display: none;
+}
+.cw-cols {
+  background: #edf4f2;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 0;
+}
+.cw-summary {
+  justify-content: space-between;
+  background: #e5f4ef;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0 0;
+}
+.cw-summary strong {
+  font-size: 20px;
+}
+.cw .cw-error,
+#cw-selection.cw-error {
+  color: #a23c19;
+}
+@media (max-width: 650px) {
+  #modal:has(.cw) article {
+    padding: 10px;
+  }
+  .cw nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cw nav button:last-child {
+    margin: 0;
+  }
+  .cw nav button {
+    font-size: 13px;
+    padding: 10px 3px;
+  }
+  .cw .cw-top select {
+    flex: 1;
+  }
+  .cw .cw-past {
+    flex-wrap: wrap;
+  }
+  .cw-route span {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .cw-line,
+  .cw-teaching .cw-line {
+    min-width: 0;
+    grid-template-columns: 18px 1fr 1fr 38px 42px 32px;
+    gap: 4px;
+  }
+  .cw-line input {
+    padding: 8px 3px;
+  }
+  .cw-line input[id^='cw-note'] {
+    grid-column: 2/6;
+  }
+  .cw-line small {
+    font-size: 12px;
+  }
+  .cw-cols {
+    font-size: 11px;
+  }
+  .cw-cols span:nth-child(n + 7) {
+    display: none;
+  }
+  .cw-brief {
+    padding: 12px;
+  }
+  .cw-brief strong {
+    font-size: 16px;
+  }
+  .cw-marks {
+    grid-template-columns: 1fr 1fr;
+  }
+}

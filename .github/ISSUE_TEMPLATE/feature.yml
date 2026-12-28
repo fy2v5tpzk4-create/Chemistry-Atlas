@@ -1,0 +1,14 @@
+name: 功能建议 / Feature request
+description: Describe a learning or accessibility need.
+body:
+  - type: textarea
+    attributes:
+      label: 学习场景及当前困难 / Learning context and difficulty
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 建议行为及验收方法 / Proposed behaviour and checks
+      description: 考虑中英文、离线、触控和存档影响。Consider language, offline use, touch and save compatibility.
+    validations:
+      required: true

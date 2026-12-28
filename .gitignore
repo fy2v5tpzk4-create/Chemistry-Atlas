@@ -1,0 +1,14 @@
+dist/
+node_modules/
+*.zip
+release/
+.env
+.env.*
+*.pem
+*.key
+*.log
+.npmrc
+.DS_Store
+__pycache__/
+test-results/
+playwright-report/

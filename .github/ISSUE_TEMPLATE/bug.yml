@@ -1,0 +1,31 @@
+name: 功能问题 / Bug
+description: Reproduce a UI, storage or offline problem with synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传真实存档或敏感信息。For security reports follow SECURITY.md privately.
+  - type: input
+    id: environment
+    attributes:
+      label: 版本、系统、浏览器、语言 / Version, OS, browser, language
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 运行方式 / Distribution
+      options: [Standalone HTML, Local server, Cached offline, Private room]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最小复现步骤 / Minimal steps with test data
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期、实际结果及影响 / Expected, observed and impact
+    validations:
+      required: true

@@ -1,0 +1,44 @@
+name: Chemistry Atlas RC checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit
+      - run: python3 scripts/audit-tools.py
+      - run: npm run check
+      - run: node build.mjs --refresh && git diff --exit-code sw.js
+      - run: ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: npm run test:browser
+      - name: WebKit with origin shutdown
+        run: TEST_WEBKIT=1 node tests/ui.browser.cjs
+      - name: Tablet emulation with offline HTML
+        run: node scripts/tablet.cjs
+      - name: Check public source inventory and archive
+        run: npm run package && unzip -tq release/Public-Source.zip
+      - run: python3 scripts/scan.py --history release
+  advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm audit --audit-level=low
+      - run: python3 scripts/audit-tools.py --online

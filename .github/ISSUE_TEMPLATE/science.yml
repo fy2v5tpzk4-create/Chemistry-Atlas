@@ -1,0 +1,19 @@
+name: 模型或教学纠错 / Scientific correction
+description: Check a virtual reading, formula, translation or grading rule.
+body:
+  - type: input
+    attributes:
+      label: 版本及任务编号 / Version and activity ID
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 虚拟输入、单位与实际显示 / Simulated inputs, units and observed value
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 独立计算、来源及适用限制 / Independent calculation, source and limits
+      description: 请仅引用出处，不粘贴试题或受保护的教材内容。Use citations and virtual examples only.
+    validations:
+      required: true

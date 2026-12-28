@@ -1,0 +1,364 @@
+#guide {
+  width: min(780px, 96vw);
+  max-height: 94dvh;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #133b3d42;
+}
+#guide[open] {
+  display: flex;
+  flex-direction: column;
+}
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #103e40;
+  color: white;
+}
+.g-head b {
+  flex: 1;
+  font-size: 16px;
+}
+.g-head button {
+  background: #ffffff12;
+  border-color: #ffffff38;
+  white-space: nowrap;
+}
+.g-head button:hover {
+  background: #ffffff26;
+  color: white;
+}
+.g-scroll {
+  overflow: auto;
+  padding: 18px;
+  overscroll-behavior: contain;
+}
+.g-stage {
+  display: flex;
+  gap: 12px;
+}
+#g-bench,
+#g-reading {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+#g-bench {
+  display: flex;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 184px;
+  background: #f6faf8 radial-gradient(#c5dad5 1px, transparent 1.2px) center / 16px 16px;
+}
+#g-bench > div:not(.ca-lens) {
+  position: static;
+  width: 32%;
+  height: auto;
+  text-align: center;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+#g-bench > div:not(.ca-lens) svg {
+  width: 100%;
+  height: 112px;
+}
+#g-bench span {
+  position: static;
+  margin: 0;
+  transform: none;
+  font-size: 12px;
+  background: white;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 3px;
+  white-space: normal;
+}
+#g-bench .ca-lens {
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(212px, 65%);
+}
+#g-reading {
+  background: #eff7f4;
+  padding: 18px;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+}
+#g-reading strong {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+#guide i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.g-scale {
+  display: flex;
+  margin: 5px 0;
+}
+#guide .g-scale i {
+  height: 14px;
+  flex: 1;
+}
+.g-scale .here {
+  outline: 2px solid #103e40;
+  outline-offset: 2px;
+}
+#g-work {
+  margin: 16px 0 10px;
+}
+#g-work > small {
+  font-weight: bold;
+  color: var(--accent);
+}
+#g-work h2 {
+  font-size: 21px;
+  margin: 3px 0;
+}
+#g-work p {
+  margin: 4px 0 12px;
+}
+#g-controls,
+#g-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#g-controls button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  flex: 1;
+}
+#g-controls svg {
+  width: 54px;
+  height: 60px;
+  pointer-events: none;
+}
+#g-controls small {
+  font-weight: 400;
+}
+#g-controls input,
+#g-controls select {
+  min-height: 44px;
+}
+#g-controls input[type='number'] {
+  width: 94px;
+}
+#g-controls textarea,
+#g-controls blockquote {
+  width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#g-results {
+  width: 100%;
+  flex-wrap: nowrap;
+}
+#g-results button {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.g-ghost {
+  position: fixed;
+  width: 74px;
+  pointer-events: none;
+  transform: translate(-50%, -60%);
+  z-index: 3;
+}
+#guide .g-active {
+  outline: 2px solid #00897c;
+  outline-offset: 2px;
+  border-radius: 10px;
+  background: #edf9f5;
+  padding: 6px;
+}
+#guide .g-target {
+  border: 2px dashed var(--accent);
+}
+#g-search {
+  width: 100%;
+}
+#g-feedback:not(:empty) {
+  color: #923900;
+  background: #fff2dd;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 10px 0;
+}
+.g-replay {
+  margin-top: 10px;
+  font-size: 13px;
+}
+#g-notes p {
+  color: #526968;
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+#g-notes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#g-notes th,
+#g-notes td {
+  text-align: left;
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+}
+#g-notes th {
+  background: #f1f6f4;
+}
+@media (max-width: 600px) {
+  .g-head,
+  .g-scroll {
+    padding: 9px;
+  }
+  .g-head b {
+    font-size: 13px;
+  }
+  .g-head button {
+    padding: 8px 6px;
+  }
+  .g-stage {
+    gap: 4px;
+  }
+  #g-reading {
+    padding: 6px;
+    font-size: 11px;
+  }
+  #g-reading strong {
+    font-size: 19px;
+  }
+  #g-bench {
+    min-height: 140px;
+  }
+  #g-bench span,
+  #g-notes table {
+    font-size: 11px;
+  }
+  #g-bench > div:not(.ca-lens) svg {
+    height: 76px;
+  }
+  #g-bench .ca-lens {
+    font-size: 10px;
+    right: 2px;
+  }
+  #g-controls,
+  #g-results {
+    gap: 5px;
+  }
+  #g-controls button {
+    font-size: 13px;
+    padding: 5px;
+  }
+  #g-results button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #g-work {
+    margin-top: 9px;
+  }
+  #g-work h2 {
+    font-size: 18px;
+  }
+}
+#p-goal,
+.p-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+#p-goal {
+  margin-top: 0;
+}
+#p-goal div,
+.p-row textarea {
+  flex: 1;
+}
+#p-goal h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.p-row button,
+.p-row input,
+.p-row select,
+#p-hint {
+  min-height: 44px;
+}
+.p-row input {
+  width: 86px;
+}
+#p-clue:not(:empty),
+#p-status:not(:empty),
+#p-area blockquote {
+  padding: 10px 14px;
+  background: #eef6f4;
+  border-left: 3px solid var(--accent);
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#p-status:not(:empty) {
+  background: #fff2dd;
+  color: #923900;
+}
+#p-end p {
+  font-size: 12px;
+  color: #526968;
+  margin-bottom: 0;
+}
+#p-end li {
+  padding: 4px;
+}
+#p-clue:not(:empty) {
+  margin-top: 0;
+}
+#p-end textarea {
+  min-width: 200px;
+}
+.practice #g-bench .ca-lens {
+  top: calc(50% + 13px);
+  pointer-events: none;
+}
+.practice #g-bench {
+  padding-top: 24px;
+  min-height: 206px;
+}
+.p-reagents {
+  position: absolute;
+  inset: 6px 0 auto;
+  text-align: center;
+  color: #396663;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .p-reagents {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  .practice #g-bench {
+    padding-top: 30px;
+    min-height: 188px;
+  }
+  .practice .p-row:has(textarea) button {
+    flex: 1;
+  }
+}

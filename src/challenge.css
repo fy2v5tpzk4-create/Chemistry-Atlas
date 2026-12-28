@@ -1,0 +1,213 @@
+#titre {
+  width: min(840px, 96vw);
+  max-height: 94dvh;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #133b3d42;
+}
+#titre[open] {
+  display: flex;
+  flex-direction: column;
+}
+.u-scroll {
+  padding: 14px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.u-tabs,
+.u-info,
+.u-lab,
+.u-row,
+.u-final,
+.u-dose {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.u-tabs button[aria-pressed='true'] {
+  background: #daf1eb;
+  border-color: #69b8ad;
+}
+#u-repeat {
+  margin-left: auto;
+}
+.u-info {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.u-info b {
+  font-size: 16px;
+}
+.u-lab {
+  padding: 10px;
+  justify-content: space-evenly;
+  background: #eff7f4;
+  border: 1px solid #cde2dc;
+  border-radius: 14px;
+}
+.u-lab div {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.u-lab strong {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+}
+.u-lab svg {
+  height: 96px;
+  width: 82px;
+}
+#titre i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.u-note {
+  font-size: 13px;
+  color: #38565b;
+  margin: 10px 0;
+}
+.u-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.u-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+#titre label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+#titre label span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 400;
+}
+#titre input,
+#titre select {
+  min-height: 40px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#titre input {
+  width: 104px;
+}
+#titre .u-grid input {
+  width: 74%;
+}
+.u-dose {
+  align-items: end;
+}
+.u-final {
+  border-radius: 10px;
+  background: #eff7f4;
+  padding: 10px;
+}
+.u-final small {
+  flex: 1;
+  min-width: 145px;
+}
+#titre button {
+  min-height: 40px;
+}
+#u-hint:not(:empty),
+#u-status:not(:empty) {
+  background: #fff1d9;
+  color: #854413;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.u-review {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.u-review h3,
+.u-review p {
+  margin: 0 0 8px;
+}
+.u-review h3 {
+  color: var(--accent);
+}
+.u-foot {
+  display: block;
+  color: #506966;
+  margin-top: 10px;
+}
+#titre summary {
+  cursor: pointer;
+  margin-top: 12px;
+}
+@media (max-width: 680px) {
+  .u-scroll {
+    padding: 10px;
+  }
+  .u-tabs,
+  .u-info,
+  .u-lab,
+  .u-row,
+  .u-dose {
+    gap: 6px;
+  }
+  .u-info b {
+    width: 100%;
+  }
+  .u-info span {
+    font-size: 12px;
+  }
+  .u-lab {
+    padding: 8px 2px;
+  }
+  .u-lab strong {
+    font-size: 16px;
+  }
+  .u-lab small {
+    font-size: 10px;
+  }
+  .u-lab svg {
+    width: 40px;
+    height: 56px;
+  }
+  .u-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .u-dose {
+    order: 3;
+    width: 100%;
+  }
+  .u-dose button,
+  #u-sample {
+    flex: 1;
+  }
+  #u-sample {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #titre input {
+    width: 88px;
+  }
+  #titre select,
+  #titre input {
+    font-size: 16px;
+  }
+  .u-final button {
+    width: 100%;
+  }
+  #titre label {
+    font-size: 12px;
+  }
+}

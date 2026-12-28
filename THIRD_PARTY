@@ -1,0 +1,30 @@
+Chemistry Atlas 1.0.0-rc.4
+Third-party notices / 第三方授权与版权声明
+
+Copyright (c) 2026 Chemistry Atlas contributors
+Original project software is licensed under the standard MIT text in LICENSE.
+
+The public source includes no installed npm modules, browser binaries, operating
+system fonts, third-party images, maps, audio, archives or textbook extracts.
+The application uses Node built-ins, browser APIs and locally generated SVG
+geometry. Element names, symbols, conventional rounded masses and formulae
+are scientific facts. Reference publications, external sites, product names
+and trademarks remain subject to the rights of their respective holders.
+This distribution grants no rights to external publications or services.
+
+See THIRD_PARTY_NOTICES.md for the upstream notices retained for development
+tools, CI licence references and exclusions. See docs/test-components.csv for
+the project inventory of 165 package versions referenced by the tools.
+The common Playwright and playwright-core Apache 2.0 licence text is retained
+in notices/Playwright-LICENSE. Their original NOTICE is reproduced below for
+both packages. Third-party terms are unchanged by the project MIT licence.
+
+开发工具和 CI 仅由清单、版本、版权和许可信息引用。未打包相应实现与浏览器。
+外部文献和商标归各权利人所有，不随本项目重新授权。第三方声明请一并保留。
+
+Playwright and playwright-core 1.66.0 · NOTICE
+Playwright
+Copyright (c) Microsoft Corporation
+
+This software contains code derived from the Puppeteer project (https://github.com/puppeteer/puppeteer),
+available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).
