@@ -13,7 +13,7 @@
     "package": "python3 scripts/package.py"
   },
   "devDependencies": {
-    "playwright": "1.66.0"
+    "playwright": "1.67.0-alpha-2026-12-28"
   },
   "description": "Chemistry Atlas public source snapshot for bilingual offline simulation",
   "engines": {

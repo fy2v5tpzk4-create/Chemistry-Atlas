@@ -18,6 +18,8 @@ Use GitHub private vulnerability reporting when enabled. Otherwise contact the o
 
 ## RC.4 · Development advisories / 测试工具公告
 
-原 RC.4 复核时，npm audit 对锁定依赖报告 0 项。另对 Playwright 1.66.0 许可旁文件列出的 165 个包版本查询公告，命中 [hono 4.13.16, low](https://github.com/advisories/GHSA-fchq-xxfc-3c5m) 和 [semver 6.3.1, moderate](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)。对照 1.66.1 的内嵌清单，两项版本仍相同。它们不随源码或运行包分发。未判断受影响代码在测试中的可达性。测试环境仅运行受信任的项目内容，禁用不必要的凭据，待上游更新后重建锁文件和清单并复验。
+Playwright 1.66.0 和 1.66.1 的内嵌组件包括 [hono 4.13.16, low](https://github.com/advisories/GHSA-fchq-xxfc-3c5m) 和 [semver 6.3.1, moderate](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)。两者已打包进测试工具，仅修改 npm overrides 无法替换。现将测试工具锁定为 1.67.0-alpha-2026-12-28，内嵌版本分别为 4.13.27 和 6.3.2。应用和离线包均不包含这些依赖。
+
+Playwright is pinned to a prerelease for browser tests only. Its bundled hono and semver versions are outside the affected ranges of the two advisories above. Prefer a stable release once it includes both fixes. Review the lockfile and notices, run `npm audit --audit-level=low` and `python3 scripts/audit-tools.py --online`, then repeat the browser suites before switching.
 
 The development advisory job remains a release gate. It is separate from the functional checks. No upstream advisory was silenced. This is a local engineering review, without external security certification.

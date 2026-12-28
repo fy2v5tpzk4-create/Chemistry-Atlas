@@ -21,8 +21,11 @@ const assert = require('node:assert/strict')
       const start = performance.now()
       for (let i = 0; i < 32; i++) document.querySelector('#sample').click()
       const sampleMean = (performance.now() - start) / 32
-      const head = JSON.parse(localStorage.getItem('chemistry-atlas/auto'))
-      const raw = localStorage.getItem('chemistry-atlas/revision/' + head.current)
+      const base = 'chemistry-atlas-public/'
+      const head = JSON.parse(localStorage.getItem(base + 'auto'))
+      if (!head?.current) throw Error('Missing current public autosave pointer')
+      const raw = localStorage.getItem(base + 'revision/' + head.current)
+      if (!raw) throw Error('Missing public autosave revision')
       const saved = JSON.parse(raw).state
       return {
         items,

@@ -10,8 +10,8 @@ The [shared Apache 2.0 text](notices/Playwright-LICENSE) and common Playwright N
 
 | Component | Version or pin | Licence and evidence |
 |---|---|---|
-| [Playwright](https://www.npmjs.com/package/playwright/v/1.66.0) | 1.66.0 | Apache-2.0, Microsoft. LICENSE and NOTICE in installed package. |
-| [playwright-core](https://www.npmjs.com/package/playwright-core/v/1.66.0) | 1.66.0 | Apache-2.0. Both NOTICE files credit Puppeteer under Apache-2.0. |
+| [Playwright](https://www.npmjs.com/package/playwright/v/1.67.0-alpha-2026-12-28) | 1.67.0-alpha-2026-12-28 | Apache-2.0, Microsoft. LICENSE and NOTICE in installed package. |
+| [playwright-core](https://www.npmjs.com/package/playwright-core/v/1.67.0-alpha-2026-12-28) | 1.67.0-alpha-2026-12-28 | Apache-2.0. Both NOTICE files credit Puppeteer under Apache-2.0. |
 | [actions/checkout](https://github.com/actions/checkout/blob/d23441a48e516b6c34aea4fa41551a30e30af803/LICENSE) | d23441a48e516b6c34aea4fa41551a30e30af803 | MIT. Workflow reference only. |
 | [actions/setup-node](https://github.com/actions/setup-node/blob/249970729cb0ef3589644e2896645e5dc5ba9c38/LICENSE) | 249970729cb0ef3589644e2896645e5dc5ba9c38 | MIT. Workflow reference only. |
 | WebP codec in the test tool | playwright-core/lib/webp_codec.LICENSE | libwebp BSD-3-Clause plus patent notice, Emscripten MIT or NCSA, musl MIT. Tooling only. |

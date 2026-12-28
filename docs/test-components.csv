@@ -101,7 +101,7 @@ get-east-asian-width,1.6.0,MIT,utilsBundle.js.LICENSE
 get-stream,9.0.1,MIT,utilsBundle.js.LICENSE
 graceful-fs,4.2.11,ISC,expect.js.LICENSE utilsBundle.js.LICENSE
 has-flag,4.0.0,MIT,babelBundle.js.LICENSE esmLoader.js.LICENSE expect.js.LICENSE utilsBundle.js.LICENSE
-hono,4.13.16,MIT,utilsBundle.js.LICENSE
+hono,4.13.27,MIT,utilsBundle.js.LICENSE
 https-proxy-agent,9.1.0,MIT,utilsBundle.js.LICENSE
 ini,7.0.0,ISC,utilsBundle.js.LICENSE
 ip-address,10.7.6,MIT,utilsBundle.js.LICENSE
@@ -142,7 +142,7 @@ react-is,19.2.7,MIT,expect.js.LICENSE
 readdirp,4.1.2,MIT,serverRegistry.js.LICENSE utilsBundle.js.LICENSE
 retry,0.13.1,MIT,utilsBundle.js.LICENSE
 run-applescript,7.1.0,MIT,utilsBundle.js.LICENSE
-semver,6.3.1,ISC,babelBundle.js.LICENSE
+semver,6.3.2,ISC,babelBundle.js.LICENSE
 shebang-command,2.0.0,MIT,utilsBundle.js.LICENSE
 shebang-regex,3.0.0,MIT,utilsBundle.js.LICENSE
 signal-exit,4.1.0,ISC,utilsBundle.js.LICENSE
