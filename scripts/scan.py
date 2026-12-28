@@ -19,6 +19,16 @@ if not args.history and not args.folders:
 hits = Counter()
 checked = Counter()
 
+def commit_email_text(text):
+    # Dependabot branches arrive with a full checkout. Recognize only these
+    # public GitHub metadata lines, never a whole commit, branch or domain.
+    header, sep, message = text.partition('\n\n')
+    if not re.search(r'^author dependabot\[bot\] <49699333\+dependabot\[bot\]@users\.noreply\.github\.com> \d+ [+-]\d{4}$', header, re.M):
+        return text
+    header = re.sub(r'^committer GitHub <noreply@github\.com> \d+ [+-]\d{4}$', '', header, flags=re.M)
+    message = re.sub(r'^Signed-off-by: dependabot\[bot\] <support@github\.com>$', '', message, flags=re.M)
+    return header + sep + message
+
 def scan(kind, data, name=''):
     checked[kind] += 1
     if data.startswith(b'\x89PNG\r\n\x1a\n'):
@@ -37,7 +47,8 @@ def scan(kind, data, name=''):
         return
     text = name+'\n'+data.decode('utf8',errors='replace')
     for category,pattern in patterns.items():
-        if re.search(pattern,text):
+        subject = commit_email_text(text) if kind == 'commit' and category == 'email' else text
+        if re.search(pattern,subject):
             hits[kind,category] += 1
     if re.search(r'(?i)(?:\b(?:api_key|apikey|access_token|password)|["\x27](?:token|password|apiKey)["\x27])\s*[:=]\s*["\x27][a-z0-9_./+=-]{16,}',text):
         hits[kind,'possible credential'] += 1
